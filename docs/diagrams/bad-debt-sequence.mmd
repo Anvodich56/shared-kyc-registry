@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor BankA as Ngân hàng A
+    actor Customer as Khách hàng (Ví)
+    actor BankB as Ngân hàng B
+    participant API as Backend + Crypto
+    participant Ledger as Fabric / Local-Sim Sổ cái
+    participant IPFS as Private IPFS
+
+    Note over BankA,IPFS: Khởi tạo & Mã hóa eKYC (Zero-PII trên Sổ cái)
+    BankA->>API: POST /api/kyc (Hồ sơ eKYC + Nhóm nợ 1..5)
+    API->>API: Sinh K_aes, mã hóa AES-256-GCM + bọc RSA Public Key KH
+    API->>IPFS: Lưu Ciphertext -> nhận ipfsCid + fileSha256
+    API->>Ledger: CreateKYC(kycId, customerHashId, ipfsCid, fileSha256, debtGroup)
+
+    Note over BankB,Ledger: CASE CHÍNH — Kiểm tra Nợ xấu tức thì (TT 31/2024/TT-NHNN)
+    BankB->>API: GET /api/kyc/{idOrCccd}/bad-debt-check
+    API->>Ledger: CheckBadDebtStatus(kycIdOrHash, BANK_B)
+    alt Nhóm nợ >= 3 (Nợ xấu) hoặc AML HIGH
+        Ledger-->>API: isBadDebt=true, REJECT_BAD_DEBT + ghi BAD_DEBT_CHECK
+        API-->>BankB: Banner ĐỎ: TỪ CHỐI CẤP TÍN DỤNG NGAY LẬP TỨC
+    else Nhóm 1 (Sạch nợ xấu)
+        Ledger-->>API: isBadDebt=false, APPROVE_FAST
+        API-->>BankB: Banner XANH: Đủ điều kiện xin cấp quyền eKYC
+        BankB->>Ledger: RequestAccess(kycId, BANK_B, purpose)
+        Customer->>API: POST /api/kyc/{id}/consent/grant
+        API->>API: Mở K_aes bằng Private Key KH, bọc lại bằng Public Key BANK_B
+        API->>Ledger: GrantConsent(kycId, BANK_B, encryptedAesKey)
+        BankB->>IPFS: Tải Ciphertext theo ipfsCid
+        BankB->>Ledger: VerifyAndAuditKYC(kycId, BANK_B, observedSha256)
+        Ledger-->>BankB: Khớp SHA-256 100% + cộng phí chia sẻ 15.000đ
+        API->>API: Giải mã AES-256-GCM trả hồ sơ PII cho BANK_B
+    end

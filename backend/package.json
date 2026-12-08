@@ -1,0 +1,28 @@
+{
+  "name": "shared-kyc-backend",
+  "version": "1.0.0",
+  "description": "Backend API with Dual-Mode Adapter (Hyperledger Fabric | Local SHA-256 Sim), Hybrid AES-256-GCM/RSA-OAEP Crypto, and Private IPFS",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "tsx --test test/api.test.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "optionalDependencies": {
+    "@grpc/grpc-js": "^1.12.2",
+    "@hyperledger/fabric-gateway": "^1.7.0"
+  }
+}

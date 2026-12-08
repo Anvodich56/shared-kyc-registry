@@ -1,0 +1,51 @@
+version: '3.8'
+
+# Dual-Mode Consortium Infrastructure:
+# 1. Private IPFS (Kubo) with runtime-generated swarm.key (LIBP2P_FORCE_PNET=1)
+# 2. CouchDB state databases (credentials injected from .env, never hardcoded)
+
+networks:
+  kyc-consortium-net:
+    name: kyc-consortium-net
+    driver: bridge
+
+services:
+  private-ipfs:
+    image: ipfs/kubo:v0.29.0
+    container_name: kyc-private-ipfs
+    restart: unless-stopped
+    environment:
+      - LIBP2P_FORCE_PNET=1
+    volumes:
+      - ./swarm.key:/data/ipfs/swarm.key:ro
+      - ipfs_data:/data/ipfs
+    ports:
+      - "5001:5001"
+      - "8080:8080"
+    networks:
+      - kyc-consortium-net
+
+  couchdb-bank-a:
+    image: couchdb:3.3.3
+    container_name: couchdb-bank-a
+    environment:
+      - COUCHDB_USER=${COUCHDB_USER:?Set COUCHDB_USER in .env}
+      - COUCHDB_PASSWORD=${COUCHDB_PASSWORD:?Set COUCHDB_PASSWORD in .env}
+    ports:
+      - "5984:5984"
+    networks:
+      - kyc-consortium-net
+
+  couchdb-bank-b:
+    image: couchdb:3.3.3
+    container_name: couchdb-bank-b
+    environment:
+      - COUCHDB_USER=${COUCHDB_USER:?Set COUCHDB_USER in .env}
+      - COUCHDB_PASSWORD=${COUCHDB_PASSWORD:?Set COUCHDB_PASSWORD in .env}
+    ports:
+      - "7984:5984"
+    networks:
+      - kyc-consortium-net
+
+volumes:
+  ipfs_data:

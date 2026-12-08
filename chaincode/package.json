@@ -1,0 +1,14 @@
+{
+  "name": "shared-kyc-chaincode",
+  "version": "1.0.0",
+  "description": "Hyperledger Fabric Smart Contract for Shared KYC & Real-Time Bad-Debt Registry (TT 31/2024/TT-NHNN & Law 91/2025/QH15)",
+  "main": "index.js",
+  "scripts": {
+    "start": "fabric-chaincode-node start",
+    "test": "node --test test/sharedKycContract.test.js"
+  },
+  "dependencies": {
+    "fabric-contract-api": "^2.5.4",
+    "fabric-shim": "^2.5.4"
+  }
+}

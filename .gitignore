@@ -1,0 +1,10 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets & runtime state (never commit private keys, HMAC secrets, or swarm.key)
+.env
+network/swarm.key
+backend/data/
+*.log

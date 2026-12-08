@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph Actors["3 Vai trò & Consortium Explorer"]
+        BA["Ngân hàng A\n(Phát hành KYC & Báo cáo Nợ xấu)"]
+        CU["Khách hàng\n(Ví Định danh & Consent Luật 91/2025)"]
+        BB["Ngân hàng B\n(Thẩm định Tín dụng & Tiếp nhận KYC)"]
+        EX["Consortium Explorer\n(Sổ cái & Radar Nợ xấu/AML)"]
+    end
+
+    subgraph Backend["Backend API & Lớp Mật mã Hybrid (Node.js / Express / TS)"]
+        API["REST API Gateway (:4000)"]
+        CRYPTO["Crypto Engine\nAES-256-GCM + RSA-OAEP + SHA-256"]
+        ADAPTER["Dual-Mode Adapter\n(local-sim | fabric)"]
+    end
+
+    subgraph Storage["Phân tách On-Chain & Off-Chain (Zero-PII Ledger)"]
+        LEDGER["Sổ cái Blockchain\nHyperledger Fabric (kyc-channel)\nhoặc Local SHA-256 Chain\nLưu: kycId, customerHashId, ipfsCid,\nfileSha256, creditStatus (Nhóm 1..5), consents"]
+        IPFS["Private IPFS (Kubo + swarm.key)\nhoặc Local Sim IPFS\nLưu: Hồ sơ eKYC mã hóa AES-256-GCM\n(PII thô chỉ nằm off-chain)"]
+    end
+
+    BA --> API
+    CU --> API
+    BB --> API
+    EX --> API
+    API --> CRYPTO
+    API --> ADAPTER
+    CRYPTO -->|Upload/Cat Ciphertext| IPFS
+    ADAPTER -->|Invoke/Evaluate 8 hàm Chaincode| LEDGER
