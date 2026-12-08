@@ -2,7 +2,8 @@
 
 Hệ thống định danh số liên ngân hàng (**Shared KYC Registry**) sử dụng **Hyperledger Fabric** (MSPID + ABAC + Private Data Collections) và **Private IPFS** (mã hóa lai **AES-256-GCM + RSA-OAEP + HMAC-SHA256**), tích hợp mô-đun cảnh báo **5 nhóm nợ Thông tư 31/2024/TT-NHNN**, chữ ký số **ECDSA P-256** từ ví **WebCrypto** của khách hàng (**Luật BVDLCN 91/2025/QH15**), và **Crypto-Shredding** khi khách hàng yêu cầu xóa dữ liệu.
 
-> Tài liệu kiến trúc, pháp lý, STRIDE và hướng phát triển: xem [docs/ARCHITECTURE_AND_COMPLIANCE.md](docs/ARCHITECTURE_AND_COMPLIANCE.md).
+> - Tài liệu kiến trúc, pháp lý, STRIDE & hướng phát triển: [docs/ARCHITECTURE_AND_COMPLIANCE.md](docs/ARCHITECTURE_AND_COMPLIANCE.md)
+> - **Kịch bản demo & hướng dẫn thuyết trình cho nhóm:** [docs/DEMO_SCRIPT_TEAM.md](docs/DEMO_SCRIPT_TEAM.md)
 
 ---
 
