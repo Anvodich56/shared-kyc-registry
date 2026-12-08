@@ -5,6 +5,9 @@
   "description": "Shared KYC & Real-Time Bad-Debt Registry (Hyperledger Fabric + Private IPFS / Dual-Mode)",
   "scripts": {
     "dev": "node scripts/dev.js",
+    "install:all": "npm --prefix backend install --omit=optional && npm --prefix frontend install",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start": "node backend/dist/server.js",
     "test:chaincode": "node --test chaincode/test/sharedKycContract.test.js",
     "test:backend": "npm --prefix backend test",
     "build:backend": "npm --prefix backend run build",

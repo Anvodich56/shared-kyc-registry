@@ -820,5 +820,18 @@ export function createApp(config: AppConfig) {
     }
   });
 
+  // 15. Serve built Frontend static bundle in production (single-origin full-stack deploy)
+  const frontendDistDir = path.resolve(__dirname, '../../frontend/dist');
+  if (fs.existsSync(frontendDistDir)) {
+    app.use(express.static(frontendDistDir));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api/')) {
+        next();
+        return;
+      }
+      res.sendFile(path.join(frontendDistDir, 'index.html'));
+    });
+  }
+
   return app;
 }

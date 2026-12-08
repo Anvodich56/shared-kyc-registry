@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: shared-kyc-registry
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: BLOCKCHAIN_MODE
+        value: local-sim
+      - key: NODE_ENV
+        value: production
+      - key: KYC_HMAC_SECRET
+        generateValue: true
+      - key: ORG_TOKEN_BANK_A
+        generateValue: true
+      - key: ORG_TOKEN_BANK_B
+        generateValue: true
+      - key: ORG_TOKEN_CIC_SUPERVISOR
+        generateValue: true
