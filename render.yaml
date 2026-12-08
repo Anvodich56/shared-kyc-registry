@@ -9,8 +9,6 @@ services:
     envVars:
       - key: BLOCKCHAIN_MODE
         value: local-sim
-      - key: NODE_ENV
-        value: production
       - key: KYC_HMAC_SECRET
         generateValue: true
       - key: ORG_TOKEN_BANK_A
