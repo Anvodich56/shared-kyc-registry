@@ -1,0 +1,149 @@
+1
+00:00:00,500 --> 00:00:07,500
+Shared KYC & Bad-Debt Registry — Sổ cái Liên ngân hàng
+Kiến trúc Hyperledger Fabric kết hợp Private IPFS bảo mật cao.
+
+2
+00:00:07,800 --> 00:00:13,200
+Thanh điều hướng chia 4 vai trò: Ngân hàng B (Tra cứu),
+Ngân hàng A (Phát hành), Khách hàng (Ví) và Consortium.
+
+3
+00:00:13,500 --> 00:00:18,800
+Bước 1/7: Chạy "Stress Test: 5 Nhóm Nợ"
+Khởi tạo đồng loạt 5 bộ hồ sơ mô phỏng từ Nhóm 1 đến Nhóm 5.
+
+4
+00:00:19,100 --> 00:00:24,800
+Phân loại chuẩn Thông tư 31/2024/TT-NHNN (điểm 845 -> 300),
+Watchlist bên trái gắn nhãn màu rủi ro từ Xanh đến Đỏ.
+
+5
+00:00:25,100 --> 00:00:30,200
+Bước 2/7: Chuyển sang Ngân hàng A (Org1MSP) — Đơn vị phát hành.
+Kiểm tra dữ liệu eKYC lưu trữ ngoài chuỗi trên Private IPFS.
+
+6
+00:00:30,500 --> 00:00:38,000
+Mở "Ciphertext IPFS": Toàn bộ CCCD và PII được mã hóa
+bằng AES-256-GCM, không ai đọc được bản rõ khi chưa có khóa.
+
+7
+00:00:38,300 --> 00:00:45,800
+Blockchain Fabric chỉ giữ CID và mã băm SHA-256;
+đảm bảo dữ liệu gốc tách biệt hoàn toàn khỏi sổ cái chung.
+
+8
+00:00:46,100 --> 00:00:51,800
+Đóng cửa sổ IPFS, chuyển sang góc nhìn Ngân hàng B (Org2MSP)
+khi tiếp nhận hồ sơ đề nghị cấp tín dụng mới.
+
+9
+00:00:52,100 --> 00:00:59,000
+Bước 3/7: Chọn KYC-2026-0002 (Nợ xấu Nhóm 4) và bấm Kiểm tra.
+Tra cứu bằng Zero-PII Index không cần xin quyền đọc eKYC.
+
+10
+00:00:59,300 --> 00:01:07,000
+Cảnh báo ĐỎ xuất hiện tức thì: Nợ Nhóm 4 (quá hạn 210 ngày),
+điểm tín dụng 372/900 — khuyến nghị TỪ CHỐI, không lộ PII.
+
+11
+00:01:07,300 --> 00:01:12,500
+Tiếp theo, chạy "Batch Check" để sàng lọc hàng loạt
+toàn bộ danh sách khách hàng liên ngân hàng cùng lúc.
+
+12
+00:01:12,800 --> 00:01:21,500
+Bảng "Kết quả Batch Check" tự động phân luồng trong vài ms:
+REJECT (N3-N5), REVIEW (N2) và APPROVE_FAST cho hồ sơ sạch N1.
+
+13
+00:01:21,800 --> 00:01:27,500
+Quay lại đầu trang, chuẩn bị thẩm định hồ sơ sạch Nhóm 1
+để xin cấp quyền truy cập thông tin eKYC đầy đủ.
+
+14
+00:01:27,800 --> 00:01:34,000
+Bước 4/7: Kiểm tra KYC-2026-0001 (Sạch Nhóm 1 — 845/900 điểm).
+Nhận phán quyết XANH: Khách hàng không có nợ xấu liên ngân hàng.
+
+15
+00:01:34,300 --> 00:01:39,800
+Ngân hàng B sẵn sàng gửi yêu cầu xin mở khóa hồ sơ eKYC
+trên sổ cái Fabric để hoàn tất quy trình định danh.
+
+16
+00:01:40,100 --> 00:01:45,500
+Bấm "1. Gửi Yêu cầu Truy cập eKYC" kèm mục đích thẩm định
+và thời hạn hợp lệ theo Luật Bảo vệ Dữ liệu Cá nhân 91/2025.
+
+17
+00:01:45,800 --> 00:01:51,200
+Chuyển sang Ví Khách hàng: Chủ hồ sơ nhận thông báo yêu cầu
+và trực tiếp kiểm soát ai được phép xem CCCD của mình.
+
+18
+00:01:51,500 --> 00:01:59,000
+Bấm "Ký ECDSA & Đồng ý chia sẻ": Trình duyệt dùng WebCrypto
+tạo chữ ký số ECDSA P-256 chống chối cãi ghi lên Sổ cái.
+
+19
+00:01:59,300 --> 00:02:03,800
+Bước 5/7: Quay lại Ngân hàng B với quyền Consent đã duyệt,
+nạp lại trạng thái KYC-2026-0001 để thực thi giải mã.
+
+20
+00:02:04,100 --> 00:02:08,500
+Bấm "2. Giải mã & Đối chiếu Hash": Hệ thống tải Ciphertext,
+giải mã AES-256-GCM và tính lại mã băm SHA-256.
+
+21
+00:02:08,800 --> 00:02:16,500
+Xanh lá: SHA-256 khớp 100% với Fabric! Toàn bộ hồ sơ eKYC
+hiển thị rõ nét kèm hạch toán phí Cost-Sharing +15.000đ.
+
+22
+00:02:16,800 --> 00:02:21,500
+Hồ sơ CCCD, ngày sinh, địa chỉ được xác thực toàn vẹn
+giúp Ngân hàng B tái sử dụng eKYC mà không cần định danh lại.
+
+23
+00:02:21,800 --> 00:02:26,200
+Kiểm thử bảo mật: Bấm "Giả lập sửa 1 byte (Tamper Test)"
+để thử nghiệm kịch bản dữ liệu IPFS bị can thiệp trái phép.
+
+24
+00:02:26,500 --> 00:02:33,500
+Báo động ĐỎ HASH_MISMATCH: Chỉ sai lệch 1 byte ngoài chuỗi,
+hệ thống lập tức chặn đứng rủi ro và chỉ rõ 2 chuỗi Hash lệch.
+
+25
+00:02:33,800 --> 00:02:38,000
+Bước 6/7: Thực thi quyền chủ thể dữ liệu theo Luật 91/2025.
+Chuyển sang Ví Khách hàng để thu hồi quyền sau giao dịch.
+
+26
+00:02:38,300 --> 00:02:43,500
+Bấm "Thu hồi quyền": Trạng thái Consent chuyển sang REVOKED,
+mọi lần giải mã tiếp theo của Ngân hàng B sẽ bị từ chối.
+
+27
+00:02:43,800 --> 00:02:50,000
+Bấm "Xóa hồ sơ (Crypto-Shredding)": Hủy khóa mã hóa trên PDC,
+bản mã IPFS vĩnh viễn vô hiệu — thực thi Quyền được lãng quên.
+
+28
+00:02:50,300 --> 00:02:57,500
+Bước 7/7: Tab Consortium — Tổng quan Sổ cái & Chỉ số thực đo:
+Độ trễ trung bình ~10ms, tổng giá trị thẩm định & phí chia sẻ.
+
+29
+00:02:57,800 --> 00:03:04,000
+Theo dõi phân bố 5 nhóm nợ theo Thông tư 31/2024 và thanh
+cảnh báo nhanh các trường hợp nợ xấu hoặc rủi ro AML cao.
+
+30
+00:03:04,300 --> 00:03:14,500
+Chuỗi Block Kiểm toán (Audit Hash-Chain) liên kết SHA-256
+lưu vết bất biến mọi thao tác — Kết thúc quy trình demo!
